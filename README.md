@@ -12,7 +12,7 @@
   <img src="akita-rag/public/AkitaT1000.png" alt="AkitaT1000" width="220" />
 </p>
 
-Oi, Eu sou o SugZiuL e este repositório contém uma parte do cerébro de umas das principais lendas da programação brasileira ["Fábio Akita"](https://x.com/AkitaOnRails). Seja bem-vindo ao **Pergunte ao Makita**.
+Oi, Eu sou o [SugZiuL](https://x.com/Sugziul) e este repositório contém uma parte do cerébro de umas das principais lendas da programação brasileira ["Fábio Akita"](https://x.com/AkitaOnRails). Seja bem-vindo ao **Pergunte ao Makita**.
 
 A proposta e simples: pegar o acervo tecnico do AkitaOnRails, indexar com RAG e transformar em um chatbot cômico chamado **Makita Oibaf**.
 
