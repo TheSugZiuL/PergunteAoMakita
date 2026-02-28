@@ -27,5 +27,8 @@ pnpm-debug.log*
 # Local generated artifacts
 backups/
 
-# Do not version the mirrored external blog repository
-external/akitaonrails.github.io/
+# Mirror policy for external blog repository:
+# ignore everything, but keep content markdowns versioned for reindex on deploy
+external/akitaonrails.github.io/*
+!external/akitaonrails.github.io/content/
+!external/akitaonrails.github.io/content/**
