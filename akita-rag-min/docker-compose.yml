@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: akita_rag
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d akita_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/akita_rag
+      DB_CONNECT_RETRIES: 60
+      DB_CONNECT_RETRY_DELAY_MS: 2000
+      ENABLE_REPO_DISCOVERY: "true"
+      BLOG_REPO_PATH: ./external/akitaonrails.github.io
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../external:/app/external:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../akita-rag
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        INTERNAL_API_BASE_URL: http://app:3000
+    depends_on:
+      - app
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:
+
