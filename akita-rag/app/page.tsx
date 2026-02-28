@@ -36,7 +36,7 @@ export default function ChatPage() {
   const [loading, setLoading] = React.useState(false);
   const [settingsOpen, setSettingsOpen] = React.useState(false);
   const [supportModalOpen, setSupportModalOpen] = React.useState(false);
-  const [supportShownCount, setSupportShownCount] = React.useState(0);
+  const [userMessageCount, setUserMessageCount] = React.useState(0);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [settings, setSettings] = React.useState(loadSettings);
@@ -50,7 +50,7 @@ export default function ChatPage() {
       (total, conversation) => total + conversation.messages.filter((message) => message.role === "user").length,
       0
     );
-    setSupportShownCount(Math.min(userMessages, 5));
+    setUserMessageCount(userMessages);
     if (stored.length) {
       setConversations(stored);
       setActiveId(stored[0].id);
@@ -165,9 +165,11 @@ export default function ChatPage() {
       title: c.messages.length ? c.title : userMsg.content.slice(0, 42),
       messages: nextMessages
     }));
-    const nextShownCount = Math.min(supportShownCount + 1, 5);
-    setSupportShownCount(nextShownCount);
-    if (nextShownCount <= 5) setSupportModalOpen(true);
+    const nextUserMessageCount = userMessageCount + 1;
+    setUserMessageCount(nextUserMessageCount);
+    if (nextUserMessageCount >= 3 && nextUserMessageCount <= 5) {
+      setSupportModalOpen(true);
+    }
 
     setDraft("");
     setLoading(true);
@@ -247,8 +249,8 @@ export default function ChatPage() {
                   exit={{ opacity: 0 }}
                   className="mr-auto w-full max-w-3xl rounded-2xl border p-4"
                 >
-                  <div className="mb-2 flex items-center gap-2 text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <Image src="/AkitaT1000.png" alt="Makita" width={18} height={18} className="h-[18px] w-[18px] rounded border border-border/70 object-cover" />
+                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    <Image src="/AkitaT1000.png" alt="Makita" width={22} height={22} className="h-[22px] w-[22px] rounded border border-border/70 object-cover" />
                     <span>Makita</span>
                   </div>
                   <div className="h-4 w-2/3 rounded bg-gradient-to-r from-muted via-muted/50 to-muted bg-[length:200%_100%] animate-shimmer" />
@@ -305,7 +307,7 @@ export default function ChatPage() {
         setSettings={setSettings}
         onReset={() => setSettings(defaultSettings)}
       />
-      <SupportModal open={supportModalOpen} onClose={() => setSupportModalOpen(false)} shownCount={supportShownCount} />
+      <SupportModal open={supportModalOpen} onClose={() => setSupportModalOpen(false)} />
     </div>
   );
 }

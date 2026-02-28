@@ -1,8 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Sheet } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
@@ -22,12 +20,10 @@ export function SettingsSheet({
   setSettings: (next: ChatSettings) => void;
   onReset: () => void;
 }) {
-  const apiBaseLabel = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
-
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold">Configuracoes locais</h2>
+        <h2 className="text-lg font-semibold">Preferencias do chat</h2>
         <Separator />
         <div className="space-y-2">
           <label className="text-sm">Temperature: {settings.temperature.toFixed(1)}</label>
@@ -37,31 +33,15 @@ export function SettingsSheet({
           <label className="text-sm">Top-p: {settings.top_p.toFixed(1)}</label>
           <Slider value={settings.top_p} min={0.1} max={1} step={0.1} onValueChange={(v) => setSettings({ ...settings, top_p: v })} />
         </div>
-        <div className="space-y-2">
-          <label className="text-sm">Model</label>
-          <Select
-            value={settings.model}
-            onValueChange={(v) => setSettings({ ...settings, model: v })}
-            options={[
-              { label: "gpt-4o-mini", value: "gpt-4o-mini" },
-              { label: "gpt-4.1-mini", value: "gpt-4.1-mini" }
-            ]}
-          />
-        </div>
-        <div className="space-y-2">
-          <label className="text-sm">Max tokens</label>
-          <Input type="number" value={settings.max_tokens} onChange={(e) => setSettings({ ...settings, max_tokens: Number(e.target.value) || 800 })} />
-        </div>
-        <p className="rounded-md border border-border/70 bg-muted/50 p-3 text-xs text-muted-foreground">
-          Endpoint atual da API: <span className="font-mono">{apiBaseLabel}</span>.
-          <br />
-          Chaves de API nunca sao salvas aqui no frontend; configure somente nas variaveis de ambiente do servidor.
-          <br />
-          Persona do Makita bloqueada no backend para manter posicionamento consistente.
-        </p>
         <div className="flex items-center justify-between">
           <span className="text-sm">Mostrar fontes sempre</span>
           <Switch checked={settings.showSourcesAlways} onCheckedChange={(v) => setSettings({ ...settings, showSourcesAlways: v })} />
+        </div>
+        <div className="space-y-2 rounded-md border border-border/70 bg-muted/50 p-3 text-xs text-muted-foreground">
+          <p className="font-medium text-foreground">Como usar melhor</p>
+          <p>Use perguntas especificas para respostas mais objetivas e com fontes mais relevantes.</p>
+          <p>Atalhos: `Ctrl/Cmd + K` para buscar conversa e `Ctrl/Cmd + /` para abrir este painel.</p>
+          <p>Seu historico e preferencias ficam salvos localmente no navegador.</p>
         </div>
         <div className="flex justify-between">
           <Button variant="outline" onClick={onReset}>Reset padrao</Button>

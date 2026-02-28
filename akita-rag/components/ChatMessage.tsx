@@ -22,9 +22,9 @@ export function ChatMessage({ message, showSources }: { message: Message; showSo
     >
       <div className="mb-2 flex items-center gap-2">
         {isUser ? null : (
-          <Image src="/AkitaT1000.png" alt="Makita" width={20} height={20} className="h-5 w-5 rounded-md border border-border/70 object-cover" />
+          <Image src="/AkitaT1000.png" alt="Makita" width={24} height={24} className="h-6 w-6 rounded-md border border-border/70 object-cover" />
         )}
-        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{isUser ? "Voce" : "Makita"}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{isUser ? "Voce" : "Makita"}</p>
       </div>
       {isUser ? (
         <p className="whitespace-pre-wrap text-sm leading-6">{message.content}</p>
