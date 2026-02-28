@@ -1,35 +1,31 @@
-# Checklist Final de Publicação
+# Checklist de Publicacao (SugZiuL)
 
-## 1. Segurança
+Este arquivo e meu guia de fechamento antes de abrir release.
 
-- [x] Confirmar que nao existe chave real em arquivos `.env`
-- [x] Rodar varredura de secrets no workspace
-- [x] Validar que `external/akitaonrails.github.io` nao esta sendo versionado
-- [x] Revisar rotas administrativas e limitar acesso em producao
+## Seguranca
 
-## 2. Qualidade tecnica
+- [x] revisar `.env` para garantir que nao ficou chave real
+- [x] rodar busca de secrets no workspace
+- [x] confirmar que `external/akitaonrails.github.io` esta ignorado
+- [x] endurecer configuracoes de proxy e headers
 
-- [x] Backend: `cd akita-rag-min && npm test`
-- [x] Frontend: `cd akita-rag && npm run lint`
-- [x] Frontend: `cd akita-rag && npm run build`
-- [ ] Smoke test com `docker compose up --build`
+## Qualidade tecnica
 
-## 3. Documentacao
+- [x] backend testando (`cd akita-rag-min && npm test`)
+- [x] frontend lint ok (`cd akita-rag && npm run lint`)
+- [x] frontend build ok (`cd akita-rag && npm run build`)
+- [ ] smoke final com `docker compose up --build`
 
-- [x] README raiz atualizado com proposta, stack e quickstart
-- [x] READMEs de frontend e backend coerentes entre si
-- [x] SECURITY.md com politica de divulgacao e segredos
-- [x] LICENSE MIT presente
+## Documentacao
 
-## 4. Open-source readiness
+- [x] README raiz com proposta real do projeto
+- [x] README frontend com foco em deploy e seguranca
+- [x] README backend com execucao e operacao
+- [x] licenca MIT publicada
 
-- [ ] Criar repositorio remoto no GitHub
-- [ ] Configurar descricao, topicos e homepage
-- [ ] Publicar primeiras issues (roadmap / bugs / contrib)
-- [ ] (Opcional) Adicionar CONTRIBUTING.md e CODE_OF_CONDUCT.md
+## Publicacao GitHub
 
-## 5. Release inicial
-
-- [x] Commit inicial organizado
-- [ ] Tag `v0.1.0`
-- [ ] Publicar Release Notes com objetivo do projeto
+- [ ] criar repo remoto
+- [ ] configurar descricao e topicos
+- [ ] abrir primeiras issues (roadmap / bugs)
+- [ ] publicar release `v0.1.0`

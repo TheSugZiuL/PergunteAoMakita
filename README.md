@@ -12,26 +12,19 @@
   <img src="akita-rag/public/AkitaT1000.png" alt="AkitaT1000" width="220" />
 </p>
 
-Projeto open-source de um app RAG com LLM para responder perguntas com base no acervo do blog AkitaOnRails.
+Eu sou o SugZiuL e este repositorio e meu laboratorio publico do projeto **Pergunte ao Makita**.
 
-## Proposta
+A proposta e simples: pegar o acervo tecnico do AkitaOnRails, indexar com RAG e transformar em um chatbot comico chamado **Makita Oibaf**.
 
-Este projeto e uma brincadeira tecnica com um alter ego ficticio: **Makita Oibaf**.
+Nao e projeto oficial e nao tenta imitar a pessoa real. E um experimento de engenharia, contexto e produto.
 
-- Inspirado no estilo editorial tecnico do universo AkitaOnRails.
-- Baseado em postagens extraidas/indexadas para RAG.
-- Foco em engenharia de contexto, citacao de fontes e UX de chat.
-- Visao futura: evoluir para um assistente de pair programming inspirado nesse acervo.
+## O que tem aqui
 
-Este projeto **nao e oficial** e **nao representa o autor real**. Use como experimento tecnico.
+- `akita-rag`: frontend Next.js
+- `akita-rag-min`: backend Fastify + pgvector
+- `external`: espelho local opcional do conteudo do blog
 
-## Estrutura
-
-- `akita-rag`: frontend Next.js (chat UI, admin UI e proxy interno)
-- `akita-rag-min`: backend Fastify (ingestao, indexacao, retrieval e respostas)
-- `external`: espelho local opcional do blog para descoberta adicional de conteudo
-
-## Quickstart
+## Rodar local com Docker
 
 ```bash
 cd akita-rag-min
@@ -39,19 +32,24 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Servicos:
+Subindo:
 
 - Frontend: `http://localhost:3001`
 - Backend: `http://localhost:3000`
-- Postgres/pgvector: `localhost:5432`
+- Postgres: `localhost:5432`
 
-## Segurança de chaves
+## Notas importantes
 
-- Nunca versionar `.env` com credenciais reais.
-- Configure chaves apenas no backend.
-- Se houver exposicao, rotacione imediatamente no provedor.
-- O repo externo `external/akitaonrails.github.io` esta ignorado no git.
+- Nao versiono chave de API.
+- O repo externo `external/akitaonrails.github.io` fica fora do git deste projeto.
+- Se alguma chave vazar, a regra e rotacionar na hora.
 
-## Licença
+## Roadmap curto
 
-Distribuido sob a licença MIT. Veja [LICENSE](LICENSE).
+- melhorar observabilidade do backend
+- subir autenticacao para rotas admin
+- evoluir o Makita para fluxo de pair programming
+
+## Licenca
+
+MIT. Veja [LICENSE](LICENSE).

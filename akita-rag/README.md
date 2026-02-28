@@ -1,72 +1,56 @@
 # Pergunte ao Makita (frontend)
 
-Frontend Next.js (App Router) do projeto `akita-rag`, com chat RAG e identidade do personagem "Makita Oibaf".
+Este e o frontend que eu montei em Next.js para conversar com o backend RAG do projeto.
 
-## Objetivo do projeto
+## Intencao
 
-Este projeto e uma brincadeira tecnica e educacional: um chatbot comico inspirado no universo do AkitaOnRails.
+A interface foi pensada para apresentar a ideia de forma publica:
 
-- O personagem "Makita Oibaf" e um alter ego ficticio.
-- As respostas usam contexto indexado do acervo do blog AkitaOnRails.
-- Nao e representacao oficial do Fabio Akita.
-- A ideia futura e evoluir para um assistente de pair programming baseado nesse acervo.
+- chatbot do personagem **Makita Oibaf**;
+- tom comico com base tecnica;
+- citacao de fontes do acervo indexado;
+- convite discreto de apoio ao projeto nas primeiras interacoes.
 
 ## Stack
 
 - Next.js 14 + TypeScript
 - TailwindCSS
 - Framer Motion
-- Componentes em estilo shadcn/ui
+- componentes no estilo shadcn/ui
 
-## Configuracao de ambiente
-
-1. Copie o exemplo:
+## Ambiente
 
 ```bash
 cp .env.example .env.local
 ```
-
-2. Ajuste variaveis:
 
 ```env
 NEXT_PUBLIC_API_BASE_URL=/api
 INTERNAL_API_BASE_URL=http://localhost:3000
 ```
 
-## Desenvolvimento local
+## Rodando
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Testes e validacao
+## Validacao
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Hospedagem
+## Deploy
 
-O app esta preparado para deploy em ambiente containerizado e plataformas Node:
+Ja deixei pronto para hospedagem Node/container:
 
-- `next.config.mjs` com `output: "standalone"`
-- Proxy interno via rota `/api/[...path]`
-- Headers basicos de seguranca (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`)
+- `output: "standalone"`
+- rota proxy interna `/api/[...path]`
+- headers basicos de seguranca
 
-### Docker
+## Observacao
 
-Use com o backend em `akita-rag-min` (via `docker compose`).
-
-## Seguranca
-
-- Nunca coloque chaves de API no frontend.
-- Configure credenciais apenas no backend (`akita-rag-min`) por variaveis de ambiente.
-- Arquivos `.env` estao ignorados por `.gitignore`.
-
-## Rotas
-
-- `/` chat
-- `/admin` status + acoes
-- `/about` sobre o projeto
+Chave de API nao entra no frontend. Tudo sensivel fica no backend.

@@ -1,18 +1,20 @@
-# Security Policy
+# Security Notes (by SugZiuL)
 
-## Reporting
+Este arquivo resume como eu trato seguranca neste projeto.
 
-If you find a vulnerability, open a private report to the maintainer before public disclosure.
+## Como reportar
 
-## Secrets
+Se encontrar vulnerabilidade, me avise em canal privado antes de divulgar publicamente.
 
-- Never commit `.env` files with real credentials.
-- Use `.env.example` as template only.
-- Keep provider API keys only in backend/server runtime variables.
-- Rotate keys immediately if a credential is ever exposed.
+## Segredos
 
-## Deployment baseline
+- nunca commitar `.env` com credencial real
+- usar `.env.example` so como modelo
+- manter chaves apenas no runtime do backend
+- rotacionar imediatamente se houver exposicao
 
-- Run frontend and backend behind HTTPS.
-- Restrict admin routes (`/admin`) in production by network and auth controls.
-- Keep dependencies updated and run `npm audit` regularly.
+## Baseline de producao
+
+- usar HTTPS no frontend e backend
+- proteger rotas admin por rede e autenticacao
+- revisar dependencias periodicamente (`npm audit`)
