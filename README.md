@@ -12,17 +12,21 @@
   <img src="akita-rag/public/AkitaT1000.png" alt="AkitaT1000" width="220" />
 </p>
 
-Eu sou o SugZiuL e este repositorio e meu laboratorio publico do projeto **Pergunte ao Makita**.
+Oi, Eu sou o SugZiuL e este repositório contém uma parte do cerébro de umas das principais lendas da programação brasileira ["Fábio Akita"](https://x.com/AkitaOnRails). Seja bem-vindo ao **Pergunte ao Makita**.
 
-A proposta e simples: pegar o acervo tecnico do AkitaOnRails, indexar com RAG e transformar em um chatbot comico chamado **Makita Oibaf**.
+A proposta e simples: pegar o acervo tecnico do AkitaOnRails, indexar com RAG e transformar em um chatbot cômico chamado **Makita Oibaf**.
 
-Nao e projeto oficial e nao tenta imitar a pessoa real. E um experimento de engenharia, contexto e produto.
+Não é projeto oficial do Akita e não tenta imitar a pessoa real (Apesar de se inspirar no conteúdo do mesmo). É um experimento de engenharia, contexto e produto. 
+
+### AVISO
+
+**_LLMs ALUCINAM_ então POR FAVOR. NÃO ACHE QUE TUDO O QUE ELA DIZER é completamente verdadeiro e fidedigno.**
 
 ## O que tem aqui
 
 - `akita-rag`: frontend Next.js
 - `akita-rag-min`: backend Fastify + pgvector
-- `external`: espelho local opcional do conteudo do blog
+- `external`: espelho local opcional do conteúdo do blog
 
 ## Rodar local com Docker
 
@@ -38,16 +42,10 @@ Subindo:
 - Backend: `http://localhost:3000`
 - Postgres: `localhost:5432`
 
-## Notas importantes
-
-- Nao versiono chave de API.
-- O repo externo `external/akitaonrails.github.io` fica fora do git deste projeto.
-- Se alguma chave vazar, a regra e rotacionar na hora.
-
-## Roadmap curto
+## Futuras implementações
 
 - melhorar observabilidade do backend
-- subir autenticacao para rotas admin
+- subir autenticação para rotas admin
 - evoluir o Makita para fluxo de pair programming
 
 ## Licenca

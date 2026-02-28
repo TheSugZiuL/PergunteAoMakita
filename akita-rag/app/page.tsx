@@ -233,7 +233,7 @@ export default function ChatPage() {
           </Button>
         </div>
 
-        <ChatHeader indexStatus="Index: OK" />
+        <ChatHeader />
 
         <ScrollArea ref={listRef} className={isEmptyConversation || !bootstrapped ? "hidden" : "flex-1"}>
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-4 py-5">
